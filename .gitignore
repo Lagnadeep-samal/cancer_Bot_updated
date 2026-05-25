@@ -1,0 +1,56 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment Variables
+.env
+
+# Vector Databases
+*.faiss
+*.pkl
+
+# VS Code
+.vscode/
+
+# Mac Files
+.DS_Store
+
+# Logs
+*.log
+
+# Build Files
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python Version
+.python-version
+
+# Cache
+.cache/
+
+# Temporary Files
+temp/
+tmp/
+
+# OS Files
+Thumbs.db
+
+# Coverage
+.coverage
+htmlcov/
+
+# Node Modules (if added later)
+node_modules/
+
+# Uploaded Secrets
+secrets/
