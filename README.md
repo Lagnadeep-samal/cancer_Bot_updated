@@ -141,7 +141,7 @@ CANCER_BOT/
 ## 1️⃣ Clone Project
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Lagnadeep-samal/cancer_Bot_updated.git
 ```
 
 ---
