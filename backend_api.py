@@ -1,14 +1,9 @@
+import os
 from fastapi import FastAPI
-
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
-from fastapi.middleware.cors import (
-    CORSMiddleware
-)
-
-from graph.rag_graph import (
-    build_graph
-)
+from graph.rag_graph import build_graph
 
 app = FastAPI()
 
@@ -23,16 +18,18 @@ app.add_middleware(
 )
 
 class Query(BaseModel):
-
-    question:str
+    question: str
 
 @app.post("/chat")
-def chat(query:Query):
-
+def chat(query: Query):
     response = graph.invoke({
-        "question":query.question
+        "question": query.question
     })
-
     return {
-        "answer":response["final_answer"]
+        "answer": response["final_answer"]
     }
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
