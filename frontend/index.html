@@ -1,211 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oncology Assistant</title>
 
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>CancerBot AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="style.css">
-
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- MOBILE MENU -->
-
-    <button class="mobile-menu-btn"
-            onclick="toggleSidebar()">
-
-        ☰
-
-    </button>
-
-    <div class="app-container">
-
-        <!-- SIDEBAR -->
-
-        <div class="sidebar"
-             id="sidebar">
-
-            <!-- LOGO -->
-
-            <div class="logo">
-
-                <h1>🧬 CancerBot</h1>
-
-                <p>
-                    Intelligent Oncology Assistant
-                </p>
-
-            </div>
-
-            <!-- SEARCH -->
-
-            <div class="sidebar-search">
-
-    <input
-        type="text"
-        id="sidebar-search-input"
-        placeholder="Search oncology topics..."
-        onkeypress="handleSidebarSearch(event)"
-    >
-
-    <button
-        class="search-btn"
-        onclick="searchFromSidebar()">
-
-        🔍
-
-    </button>
-
-</div>
-
-            <!-- BUTTONS -->
-
-            <div class="sidebar-buttons">
-
-                <button class="sidebar-btn"
-                        onclick="openTab('symptoms')">
-
-                    🩺 Symptoms Checker
-
-                </button>
-
-                <button class="sidebar-btn"
-                        onclick="openTab('cancers')">
-
-                    🧬 Cancer Types
-
-                </button>
-
-                <button class="sidebar-btn"
-                        onclick="openTab('treatments')">
-
-                    💊 Treatments
-
-                </button>
-
-                <button class="sidebar-btn"
-                        onclick="openTab('research')">
-
-                    🧪 Latest Research
-
-                </button>
-
-                <button class="sidebar-btn emergency"
-                        onclick="openTab('emergency')">
-
-                    ⚠ Emergency Warning
-
-                </button>
-
-                <button class="sidebar-btn"
-                        onclick="openTab('features')">
-
-                    🤖 AI Features
-
-                </button>
-
-                <button class="sidebar-btn disclaimer"
-                        onclick="openTab('disclaimer')">
-
-                    📌 Medical Disclaimer
-
-                </button>
-
-            </div>
-
-        </div>
-
-        <!-- MAIN -->
-
-        <div class="chat-container">
-
-            <!-- TOPBAR -->
-
-            <div class="topbar">
-
-                <h2 id="page-title">
-                    Oncology AI Assistant
-                </h2>
-
-                <div class="status">
-                    ● Online
-                </div>
-
-            </div>
-
-            <!-- CONTENT -->
-
-            <div class="content-area"
-                 id="content-area">
-
-                <!-- HOME -->
-
-                <div class="welcome-card">
-
-                    <h1>
-                        Welcome to CancerBot
-                    </h1>
-
-                    <p>
-
-                        Advanced Adaptive Agentic RAG
-                        Oncology Assistant powered by:
-                        <br><br>
-
-                        • Hybrid Retrieval<br>
-                        • Adaptive RAG<br>
-                        • Corrective RAG<br>
-                        • LangGraph Agents<br>
-                        • FAISS Vector Database<br>
-                        • Medical Guardrails<br>
-                        • Conversational Memory
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- CHAT INPUT -->
-
-            <div class="input-container">
-
-                <textarea id="question"
-                          placeholder="Ask oncology question..."></textarea>
-
-                <button onclick="sendMessage()">
-
-                    Send
-
-                </button>
-
-            </div>
-
-        </div>
-
+<button class="mobile-menu-btn" id="menu-toggle" aria-label="Open menu">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>Oncology Assistant</h1>
+        <p>Clinical reference &amp; triage support</p>
+      </div>
     </div>
 
-    <!-- MARKDOWN -->
+    <div class="sidebar-search-wrap" id="sidebar-search-wrap">
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" placeholder="Search a topic or condition"
+               autocomplete="off" spellcheck="false" aria-label="Search oncology topics"
+               role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <button class="search-btn" id="sidebar-search-btn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <p class="nav-label">Modules</p>
+      <div class="sidebar-buttons">
 
-    <!-- APP -->
+        <button class="sidebar-btn" data-tab="symptoms">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v9a5 5 0 0010 0V6"/><circle cx="18" cy="6" r="2.5"/><path d="M14 13c2.5 3.5 0 7-4 7s-6.5-3.5-6-7"/></svg>
+          <span>Symptom reference</span>
+        </button>
 
-    <script src="app.js"></script>
+        <button class="sidebar-btn" data-tab="cancers">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3c1 2-1 3 0 5s3 1 4 3-1 3 0 5 3 1 4 5"/><path d="M16 3c-1 2 1 3 0 5s-3 1-4 3 1 3 0 5-3 1-4 5"/></svg>
+          <span>Cancer types</span>
+        </button>
 
+        <button class="sidebar-btn" data-tab="treatments">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="9.5" width="17" height="5" rx="2.5" transform="rotate(-45 12 12)"/><line x1="9" y1="15" x2="15" y2="9"/></svg>
+          <span>Treatment options</span>
+        </button>
+
+        <button class="sidebar-btn" data-tab="research">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6M10 2v5.5L4.5 18a2 2 0 001.8 3h11.4a2 2 0 001.8-3L14 7.5V2"/><path d="M7 15h10"/></svg>
+          <span>Current research</span>
+        </button>
+
+        <button class="sidebar-btn is-emergency" data-tab="emergency">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.3 3.3a2 2 0 013.4 0l8.2 14.2A2 2 0 0120.2 21H3.8a2 2 0 01-1.7-3.5z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.6"/></svg>
+          <span>Emergency warning signs</span>
+        </button>
+
+        <button class="sidebar-btn" data-tab="features">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/></svg>
+          <span>How this assistant works</span>
+        </button>
+
+        <button class="sidebar-btn is-muted" data-tab="disclaimer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4.5v6c0 5-3.8 8.4-9 9.5-5.2-1.1-9-4.5-9-9.5v-6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+          <span>Medical disclaimer</span>
+        </button>
+
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Reference model connected</span>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="chat-container">
+
+    <header class="topbar">
+      <div class="topbar-heading">
+        <p class="eyebrow">Oncology Assistant</p>
+        <h2 id="page-title">Overview</h2>
+      </div>
+      <div class="status" id="status-indicator">
+        <span class="status-dot" aria-hidden="true"></span>
+        System ready
+      </div>
+    </header>
+
+    <div class="pulse-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 24" preserveAspectRatio="none">
+        <path class="pulse-line" d="M0 12 H230 L240 2 L250 22 L260 12 H600" />
+      </svg>
+    </div>
+
+    <div class="notice-bar" id="notice-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="15.5" x2="12" y2="15.6"/></svg>
+      <p>Informational reference only. This assistant does not diagnose and is not a substitute for a licensed clinician.</p>
+      <button class="notice-dismiss" id="notice-dismiss-btn" aria-label="Dismiss notice">&times;</button>
+    </div>
+
+    <div class="content-area" id="content-area">
+      <div class="welcome-card">
+        <p class="eyebrow">Getting started</p>
+        <h1>Ask a question, or start from a module</h1>
+        <p class="welcome-copy">
+          This assistant retrieves and summarizes oncology reference material to help you understand
+          symptoms, cancer types, treatment options, and current research. Every answer cites what it
+          draws from and is meant to support a conversation with your care team, not replace one.
+        </p>
+
+        <div class="info-grid">
+          <button class="info-card" data-query="What are the early symptoms of lung cancer?">
+            <span class="card-tag">Symptoms</span>
+            <span>Early signs of lung cancer</span>
+          </button>
+          <button class="info-card" data-query="How does immunotherapy work?">
+            <span class="card-tag">Treatment</span>
+            <span>How immunotherapy works</span>
+          </button>
+          <button class="info-card" data-query="What should I expect during chemotherapy?">
+            <span class="card-tag">Treatment</span>
+            <span>What to expect during chemotherapy</span>
+          </button>
+          <button class="info-card" data-query="What is the difference between benign and malignant tumors?">
+            <span class="card-tag">Basics</span>
+            <span>Benign vs. malignant tumors</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <textarea id="question" placeholder="Ask a question about symptoms, treatment, or research"
+                rows="1" autocomplete="off" spellcheck="true" aria-label="Ask an oncology question"></textarea>
+      <button id="send-btn">
+        <span>Send</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <p class="input-hint">Press Enter to send · Shift + Enter for a new line</p>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="app.js"></script>
 </body>
-
 </html>
