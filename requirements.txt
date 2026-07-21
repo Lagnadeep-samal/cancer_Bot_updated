@@ -4,6 +4,7 @@ langchain-groq
 langgraph
 faiss-cpu
 sentence-transformers
+langchain-huggingface
 huggingface-hub
 duckduckgo-search
 rank-bm25

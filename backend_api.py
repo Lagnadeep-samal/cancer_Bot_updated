@@ -7,7 +7,7 @@ from graph.rag_graph import build_graph
 
 app = FastAPI()
 
-graph = build_graph()
+# graph = build_graph()
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,14 +20,17 @@ app.add_middleware(
 class Query(BaseModel):
     question: str
 
-@app.post("/chat")
-def chat(query: Query):
-    response = graph.invoke({
-        "question": query.question
-    })
-    return {
-        "answer": response["final_answer"]
-    }
+# @app.post("/chat")
+# def chat(query: Query):
+#     response = graph.invoke({
+#         "question": query.question
+#     })
+#     return {
+#         "answer": response["final_answer"]
+#     }
+@app.get("/")
+def home():
+    return {"status": "running"}
 
 if __name__ == "__main__":
     import uvicorn
